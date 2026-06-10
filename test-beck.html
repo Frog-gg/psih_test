@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шкала тревоги Бека | Онлайн Тесты</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="profile.html" class="logo"> ОнлайнТесты</a>
+            <div class="nav-links" id="navLinks">
+                <!-- JS заполнит это автоматически -->
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="test-header">
+            <h2> Шкала тревоги Бека (BAI)</h2>
+            <p class="test-instruction">
+                Ниже приведён список симптомов тревоги. Отметьте, насколько каждый из них 
+                беспокоил вас <strong>в течение последней недели, включая сегодня</strong>.
+            </p>
+            <div class="scale-legend">
+                <span><strong>0</strong> — Совсем не беспокоит</span>
+                <span><strong>1</strong> — Слегка беспокоит</span>
+                <span><strong>2</strong> — Умеренно беспокоит</span>
+                <span><strong>3</strong> — Очень сильно беспокоит</span>
+            </div>
+        </div>
+
+        <form id="beckForm">
+            <div id="questionsContainer"></div>
+            <button type="submit" class="btn-primary btn-lg" id="submitBtn">Завершить тест</button>
+        </form>
+
+        <div id="saveStatus" class="save-status" style="display: none;"></div>
+
+
+ <div id="resultBlock" class="result-block" style="display: none;">
+            <h3> Ваш результат</h3>
+            <div class="score-display">
+                <div class="score-circle" id="scoreCircle">
+                    <span id="scoreValue">0</span>
+                    <span id="scoreWord" class="score-label">баллов</span>
+                </div>
+                <div class="score-info">
+                    <p id="scoreText">Интерпретация...</p>
+                    <p class="score-details">Всего вопросов: 21 | Макс. балл: 63</p>
+                </div>
+            </div>
+            <div class="result-actions">
+                <a href="tests.html" class="btn-secondary">← К списку тестов</a>
+                <button class="btn-primary" onclick="location.reload()">Пройти заново</button>
+            </div>
+        </div>
+
+
+    <script src="test-beck.js"></script>
+</body>
+</html>

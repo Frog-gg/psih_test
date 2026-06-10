@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тесты | Онлайн Тесты</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="profile.html" class="logo"> ОнлайнТесты</a>
+            <div class="nav-links" id="navLinks"></div>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <h2> Доступные тесты</h2>
+        <p class="subtitle">Выберите тест для прохождения</p>
+        
+        <div class="tests-grid">
+            <div class="test-card">
+                <!-- <div class="test-icon"></div> -->
+                <h3>Шкала тревоги Бека (BAI)</h3>
+                <p>Оценка уровня тревожности за последнюю неделю. 21 вопрос, ~5 минут.</p>
+                <div class="test-meta">
+                    <span> 21 вопрос</span>
+                    <span> ~5 мин</span>
+                </div>
+                <a href="test-beck.html" class="btn-primary btn-block">Начать тест</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Динамическая шапка для страницы тестов
+        document.addEventListener('DOMContentLoaded', () => {
+            const session = JSON.parse(localStorage.getItem('currentUser'));
+            const nav = document.getElementById('navLinks');
+            if (session) {
+                nav.innerHTML = `<a href="tests.html" class="active">Тесты</a>
+                                 <a href="profile.html"> ${session.username}</a>
+                                 <button id="logoutBtn" class="btn-logout">Выйти</button>`;
+                // document.getElementById('logoutBtn').onclick = () => {
+                //     localStorage.removeItem('currentUser'); window.location.reload();
+                // };
+            } else {
+                nav.innerHTML = `<a href="tests.html" class="active">Тесты</a>
+                                 <a href="login.html">Войти</a>
+                                 <a href="register.html" class="btn-nav">Регистрация</a>`;
+            }
+        });
+    </script>
+
+    <script>
+  // Универсальный обработчик кнопки "Выйти"
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.btn-logout')) {
+      localStorage.removeItem('currentUser');
+      window.location.href = 'login.html';
+    }
+  });
+</script>
+
+</body>
+</html>

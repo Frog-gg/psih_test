@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет | Онлайн Тесты</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="profile.html" class="logo"> ОнлайнТесты</a>
+            <div class="nav-links">
+                <a href="tests.html">Тесты</a>
+                <a href="profile.html" class="active"> Кабинет</a>
+                <button id="logoutBtn" class="btn-logout">Выйти</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="avatar" id="userAvatar"></div>
+                <div class="profile-info">
+                    <h2 id="userName">Загрузка...</h2>
+                    <p class="email-text" id="userEmail"></p>
+                    <!-- <p class="joined-text">В системе с: <span id="userDate"></span></p> -->
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number" id="testsCount">0</div>
+                    <div class="stat-label">Пройдено тестов</div>
+                </div>
+                <!-- <div class="stat-box">
+                    <div class="stat-number" id="avgScore">0%</div>
+                    <div class="stat-label">Средний балл</div>
+                </div> -->
+            </div>
+
+            <!-- История результатов (выпадающая) -->
+<div class="history-section">
+    <button class="history-header" id="historyToggle">
+        <h3> История результатов</h3>
+        <span class="arrow" id="historyArrow">▼</span>
+    </button>
+    <div class="history-content collapsed" id="historyContent">
+        <div id="resultsList" class="results-container">
+            <p class="empty-state">Вы ещё не проходили тесты.</p>
+        </div>
+    </div>
+</div>
+
+
+
+            <!-- <h3> История результатов</h3>
+            <div id="resultsList" class="results-container">
+                <p class="empty-state">Вы ещё не проходили тесты.</p>
+            </div> -->
+        </div>
+    </div>
+
+    <script src="profile.js"></script>
+
+    <script>
+  // Универсальный обработчик кнопки "Выйти"
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.btn-logout')) {
+      localStorage.removeItem('currentUser');
+      window.location.href = 'login.html';
+    }
+  });
+</script>
+
+</body>
+</html>
